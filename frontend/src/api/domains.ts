@@ -27,7 +27,11 @@ export interface DomainsPayload {
 
 export async function getDomains(): Promise<DomainsPayload> {
   const response = await http.get("/domains");
-  return response.data.data as DomainsPayload;
+  const payload = response.data.data as Partial<DomainsPayload> | null;
+  return {
+    appName: payload?.appName ?? "",
+    items: Array.isArray(payload?.items) ? payload.items : [],
+  };
 }
 
 export async function purge(domain: string, ruleName: string): Promise<void> {

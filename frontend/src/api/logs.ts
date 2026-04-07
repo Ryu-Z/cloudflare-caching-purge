@@ -23,5 +23,11 @@ export interface LogsPayload {
 
 export async function getLogs(page = 1, pageSize = 10): Promise<LogsPayload> {
   const response = await http.get("/logs", { params: { page, pageSize } });
-  return response.data.data as LogsPayload;
+  const payload = response.data.data as Partial<LogsPayload> | null;
+  return {
+    items: Array.isArray(payload?.items) ? payload.items : [],
+    page: typeof payload?.page === "number" ? payload.page : page,
+    pageSize: typeof payload?.pageSize === "number" ? payload.pageSize : pageSize,
+    total: typeof payload?.total === "number" ? payload.total : 0,
+  };
 }

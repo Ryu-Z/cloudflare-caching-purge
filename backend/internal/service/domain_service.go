@@ -38,6 +38,9 @@ func (s *DomainService) List(ctx context.Context, user auth.SessionUser) (Domain
 	if err != nil {
 		return DomainsResponse{}, err
 	}
+	if items == nil {
+		items = []model.PurgeConfig{}
+	}
 	return DomainsResponse{
 		AppName: s.appName,
 		Items:   items,

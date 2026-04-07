@@ -29,7 +29,11 @@ export interface SaveUserRequest {
 
 export async function getConfigCenter(): Promise<ConfigCenterPayload> {
   const response = await http.get("/configs");
-  return response.data.data as ConfigCenterPayload;
+  const payload = response.data.data as Partial<ConfigCenterPayload> | null;
+  return {
+    items: Array.isArray(payload?.items) ? payload.items : [],
+    users: Array.isArray(payload?.users) ? payload.users : [],
+  };
 }
 
 export async function createPurgeConfig(payload: SavePurgeConfigRequest): Promise<void> {

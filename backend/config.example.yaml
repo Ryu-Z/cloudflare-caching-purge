@@ -1,0 +1,30 @@
+app:
+  name: cloudflare-caching-purge
+
+cloudflare:
+  zones:
+  - domain: your-domain-name.example.com
+    zone_id: your_cloudflare_zone_id
+    rules:
+    - name: purge-all
+      label: 全站清理
+      type: hostname
+      hostnames:
+      - your-domain-name.example.com
+  - domain: assets.example.com
+    zone_id: your_assets_zone_id
+    rules:
+    - name: purge-static-prefixes
+      label: 静态资源目录缓存清理
+      type: prefix
+      prefixes:
+      - assets.example.com/static/
+      - assets.example.com/i18n/
+
+notification:
+  lark:
+    webhook_url: ""
+    secret: ""
+    title: Cloudflare Cache Purge Notification
+    dashboard_url: ""
+    mention_user_ids: []

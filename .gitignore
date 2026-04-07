@@ -1,0 +1,43 @@
+# Sensitive local configuration
+.env
+.env.*
+!.env.example
+
+# Runtime configuration with real zones / webhooks
+backend/config.yaml
+!backend/config.example.yaml
+
+# Databases and local state
+data/
+backend/data/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Build and dependency caches
+.cache/
+frontend/node_modules/
+frontend/dist/
+frontend/.playwright-cli/
+backend/.cache/
+backend/server
+.gocache/
+.idea/
+.vscode/
+
+# Test artifacts and local reports
+reports/
+frontend/tests/logs/
+frontend/tests/logs/*.json
+frontend/tests/screenshots/
+frontend/tests/screenshots/*.png
+frontend/tests/snapshots/
+frontend/tests/snapshots/*.json
+frontend/tests/reports/
+frontend/tests/reports/frontend-test-report.html
+
+# Common local noise
+*.log
+.DS_Store
+favicon.ico
